@@ -17,6 +17,18 @@ containerd is designed to be embedded into a larger system, rather than being us
 
 ![architecture](docs/historical/design/architecture.png)
 
+## Configurable CNI cache path
+
+This branch is based on `v2.2.1`. It keeps the official default CNI cache and adds a CRI setting so the cache can live outside `/var/lib/cni`.
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `[plugins."io.containerd.cri.v1.runtime".cni] cache_dir` | `/var/lib/cni` | Directory for CNI result cache |
+
+Leave `cache_dir` empty to keep the upstream default.
+
+
+
 ## Announcements
 
 ### containerd v2.0 is now released!
